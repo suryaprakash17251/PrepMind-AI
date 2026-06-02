@@ -121,7 +121,7 @@ const Interview = () => {
       <nav className="dash-nav" role="navigation" aria-label="Dashboard navigation">
         <div className="nav-brand">
           <div className="nav-brand-icon"><BrainIcon /></div>
-          <span className="nav-brand-name">HireMind AI</span>
+          <span className="nav-brand-name">PrepMind AI</span>
         </div>
         <div className="nav-right">
           <button

@@ -1,4 +1,4 @@
-# 🧠 HireMind AI — Frontend
+# 🧠 PrepMind AI — Frontend
 
 AI-powered interview intelligence frontend built with **React 19**, **Vite 8**, **React Router 7**, and **SCSS**.
 

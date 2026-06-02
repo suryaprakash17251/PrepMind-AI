@@ -83,7 +83,7 @@ const Home = () => {
       <nav className="home-nav" role="navigation" aria-label="Main navigation">
         <div className="nav-brand">
           <div className="nav-brand-icon"><BrainIcon /></div>
-          <span className="nav-brand-name">HireMind AI</span>
+          <span className="nav-brand-name">PrepMind AI</span>
         </div>
         <span className="nav-label">Interview Preparation</span>
       </nav>
@@ -96,7 +96,7 @@ const Home = () => {
           <span className="hero-gradient">deserve.</span>
         </h1>
         <p className="hero-sub">
-          Paste a job description, upload your résumé, and HireMind AI produces
+          Paste a job description, upload your résumé, and PrepMind AI produces
           a hyper-personalized interview preparation report in seconds.
         </p>
       </header>

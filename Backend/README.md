@@ -1,4 +1,4 @@
-# 🧠 HireMind AI — Backend
+# 🧠 PrepMind AI — Backend
 
 AI-powered interview intelligence backend built with **Express 5**, **MongoDB**, **Google Gemini AI**, and **Puppeteer**.
 
@@ -20,7 +20,7 @@ Create a `.env` file in this directory:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/hiremind_ai
+MONGO_URI=mongodb://localhost:27017/prepmind_ai
 JWT_SECRET=your_super_secret_jwt_key_here
 GOOGLE_GENAI_API_KEY=your_google_genai_api_key_here
 ```
