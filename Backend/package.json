@@ -7,7 +7,7 @@
     "dev": "npx nodemon server.js"
   },
   "keywords": ["ai", "interview", "gemini", "ats"],
-  "author": "",
+  "author": "Surya Prakash (https://github.com/suryaprakash17251)",
   "license": "ISC",
   "type": "commonjs",
   "description": "PrepMind AI — Express 5 backend powering AI interview report generation with Google Gemini.",

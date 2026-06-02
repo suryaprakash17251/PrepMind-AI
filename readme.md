@@ -533,7 +533,7 @@ Distributed under the **ISC License**. See `LICENSE` for more information.
 
 <div align="center">
 
-**Built with ❤️ by [Nikith Kadapala](https://github.com/kadapalanikith)**
+**Built with ❤️ by [Surya Prakash](https://github.com/suryaprakash17251)**
 
 *If this project helped you, please consider giving it a ⭐ on GitHub!*
 
