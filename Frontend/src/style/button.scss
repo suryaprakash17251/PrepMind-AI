@@ -1,0 +1,73 @@
+/* ── Buttons — The Curated Precision ── */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  outline: none;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-xl);   /* 3rem — xl tactile feel */
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: var(--text-body-lg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background var(--transition-normal);
+  position: relative;
+  white-space: nowrap;
+
+  /* Primary — signature gradient */
+  &.primary {
+    background: var(--primary-gradient);
+    color: var(--on-primary);
+    box-shadow: 0 4px 24px rgba(51, 54, 151, 0.22);
+
+    &:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 40px rgba(51, 54, 151, 0.32);
+    }
+
+    &:active {
+      transform: scale(0.99);
+      box-shadow: 0 2px 12px rgba(51, 54, 151, 0.18);
+    }
+  }
+
+  /* Secondary — elevated surface */
+  &.secondary {
+    background: var(--surface-container-highest);
+    color: var(--on-surface);
+    box-shadow: var(--shadow-ambient);
+
+    &:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-elevated);
+      background: var(--surface-container-high);
+    }
+
+    &:active { transform: scale(0.99); }
+  }
+
+  /* Ghost — outline-variant rings */
+  &.ghost {
+    background: transparent;
+    color: var(--primary);
+    outline: 1px solid var(--outline-variant);
+
+    &:hover {
+      background: var(--surface-container-low);
+      transform: scale(1.02);
+    }
+  }
+
+  /* Disabled state */
+  &:disabled {
+    opacity: 0.42;
+    pointer-events: none;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,236 @@
+@use "./style/button.scss";
+
+/* ============================================================
+   HIREMIND AI — THE CURATED PRECISION DESIGN SYSTEM
+   ============================================================ */
+
+:root {
+  /* ── Surface Hierarchy ── */
+  --surface:                   #f8f9fa;
+  --surface-container-lowest:  #ffffff;
+  --surface-container-low:     #f3f4f5;
+  --surface-container:         #eeeff0;
+  --surface-container-high:    #e8e9eb;
+  --surface-container-highest: #e2e3e6;
+
+  /* ── Primary — Deep Indigo ── */
+  --primary:           #333697;
+  --primary-container: #4b4fb0;
+  --on-primary:        #ffffff;
+  --primary-gradient:  linear-gradient(135deg, #333697 0%, #4b4fb0 100%);
+
+  /* ── Secondary — Emerald ── */
+  --secondary:              #007444;
+  --secondary-container:    rgba(122, 251, 177, 0.40);  /* #7afbb1 @ 40% */
+  --on-secondary-container: #007444;
+
+  /* ── Tertiary — Electric Blue ── */
+  --tertiary:           #004576;
+  --tertiary-container: rgba(0, 69, 118, 0.12);
+
+  /* ── On-Surface Typographic Colors ── */
+  --on-surface:         #191c1d;
+  --on-surface-variant: #43474e;
+  --outline-variant:    rgba(197, 197, 212, 0.15);
+
+  /* ── Semantic Feedback ── */
+  --error:   #ba1a1a;
+  --warning: #b45309;
+  --success: #007444;
+
+  /* ── Typography ── */
+  --font: 'Manrope', sans-serif;
+
+  /* Type scale */
+  --text-display-lg:  clamp(2.5rem, 5vw, 3.5rem);
+  --text-headline-md: 1.75rem;
+  --text-title-md:    1.125rem;
+  --text-body-lg:     1.0rem;
+  --text-label-md:    0.75rem;
+
+  /* ── Border Radii ── */
+  --radius-sm:  0.5rem;
+  --radius-md:  1rem;
+  --radius-lg:  2rem;
+  --radius-xl:  3rem;
+
+  /* ── Shadows — Tonal / Atmospheric ── */
+  --shadow-ambient:  0 8px 40px rgba(25, 28, 29, 0.06);
+  --shadow-elevated: 0 16px 60px rgba(25, 28, 29, 0.08);
+  --shadow-float:    0 24px 80px rgba(25, 28, 29, 0.10);
+
+  /* ── Transitions — Ease-out Expo ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast:   200ms var(--ease-out-expo);
+  --transition-normal: 350ms var(--ease-out-expo);
+  --transition-slow:   500ms var(--ease-out-expo);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Subtle blue-indigo ambient wash */
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(51, 54, 151, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 69, 118, 0.04) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* ── Typography Scale ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--text-display-lg);  font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--text-headline-md); font-weight: 600; }
+h3 { font-size: var(--text-title-md);   font-weight: 500; }
+p  { font-size: var(--text-body-lg);    font-weight: 400; line-height: 1.6; color: var(--on-surface-variant); }
+
+a { text-decoration: none; color: inherit; }
+
+input, textarea, button, select { font-family: var(--font); }
+
+/* ── Utility: Gradient Text ── */
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Utility: Insight Chip ── */
+.insight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-xl);
+  text-transform: uppercase;
+}
+
+/* ── Utility: Card Base ── */
+.card {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-ambient);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+
+  &:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-3px);
+  }
+}
+
+/* ── Utility: Ghost Border (accessibility fallback only) ── */
+.ghost-border {
+  outline: 1px solid var(--outline-variant);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-container-low); }
+::-webkit-scrollbar-thumb {
+  background: var(--surface-container-highest);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary-container); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes progressFill {
+  from { stroke-dasharray: 0 100; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-fade-in {
+  animation: fadeInUp var(--transition-normal) var(--ease-out-expo) both;
+}
+
+/* ── Loading Skeleton ── */
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--surface);
+
+  .loading-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    animation: scaleIn 0.6s var(--ease-out-expo) both;
+  }
+
+  h1 {
+    font-size: var(--text-headline-md);
+    font-weight: 600;
+    color: var(--on-surface);
+    animation: fadeInUp 0.5s 0.1s var(--ease-out-expo) both;
+  }
+
+  p {
+    color: var(--on-surface-variant);
+    animation: fadeInUp 0.5s 0.2s var(--ease-out-expo) both;
+  }
+
+  .loading-bar {
+    width: 220px;
+    height: 4px;
+    background: var(--surface-container-high);
+    border-radius: 99px;
+    overflow: hidden;
+    animation: fadeInUp 0.5s 0.3s var(--ease-out-expo) both;
+
+    &::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 50%;
+      background: var(--primary-gradient);
+      border-radius: 99px;
+      animation: shimmer 1.4s infinite linear;
+      background-size: 200%;
+    }
+  }
+}
